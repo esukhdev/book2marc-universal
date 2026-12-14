@@ -15,7 +15,7 @@ This document distinguishes implemented and tested release functions from planne
 | JSON Schema validation | Implemented | Bibliographic record, item and profile |
 | ISBN checksum checks | Implemented | ISBN-10 and ISBN-13 |
 | AI metadata review gate | Implemented | Approved records reject unverified AI provenance |
-| Automated tests | Implemented | CI workflow configured; release gate requires successful run |
+| Automated tests | Passed | 14 tests and Ruff checks passed on Python 3.11, 3.12 and 3.13 (core implementation commit) |
 | Core REST API | Planned | Python validation/factory API exists; HTTP API not implemented |
 | MARC21 generation | Planned | pymarc selected; not implemented |
 | MARC structural validation | Planned | Not implemented |
