@@ -73,7 +73,7 @@ def bibliographic_record_to_marc(record_data: dict[str, Any], *,
         if len(leader) != 24:
             raise ValueError("MARC21 leader must contain exactly 24 characters")
         marc.leader = leader
-    if len(marc.leader) != 24:
+    if len(str(marc.leader)) != 24:
         raise ValueError("pymarc produced an invalid default leader")
 
     number = control_number or record_data.get("record_id")
@@ -145,7 +145,7 @@ def validate_marc_record(record: Any) -> ValidationReport:
     if not isinstance(record, Record):
         issues.append(ValidationIssue("invalid_marc_object", "Expected a pymarc Record.", "/"))
     else:
-        if len(record.leader) != 24:
+        if len(str(record.leader)) != 24:
             issues.append(ValidationIssue("invalid_leader_length", "Leader must contain 24 characters.", "/leader"))
         seen: set[str] = set()
         for index, field in enumerate(record.fields):
@@ -189,7 +189,7 @@ def export_mrk(record: Any) -> str:
     report = validate_marc_record(record)
     if not report.is_valid:
         raise ValueError("MARC record failed structural validation")
-    lines = ["=LDR  " + record.leader]
+    lines = ["=LDR  " + str(record.leader)]
     for field in record.fields:
         if field.is_control_field():
             lines.append("=" + field.tag + "  " + field.data)
