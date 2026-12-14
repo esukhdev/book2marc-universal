@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://book2marc.org/schemas/0.1.0/bibliographic-record.schema.json",
+  "title": "Book2MARC Bibliographic Record",
+  "description": "Source-neutral description of a published manifestation. Physical copies are represented separately as Items.",
+  "type": "object",
+  "required": ["schema_version", "record_id", "record_status", "title", "created_at", "updated_at"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "record_id": {"type": "string", "minLength": 1},
+    "record_status": {"enum": ["draft", "provisional", "review_required", "approved", "exported", "rejected"]},
+    "work_id": {"type": ["string", "null"]},
+    "expression_id": {"type": ["string", "null"]},
+    "manifestation_id": {"type": ["string", "null"]},
+    "identifiers": {"type": "array", "items": {"$ref": "#/$defs/identifier"}, "default": []},
+    "title": {"$ref": "#/$defs/title"},
+    "responsibility_statements": {"type": "array", "items": {"$ref": "#/$defs/responsibility"}, "default": []},
+    "edition_statement": {"type": ["string", "null"]},
+    "publication": {"type": "array", "items": {"$ref": "#/$defs/publication"}, "default": []},
+    "physical_description": {"$ref": "#/$defs/physical_description"},
+    "series": {"type": "array", "items": {"$ref": "#/$defs/series"}, "default": []},
+    "languages": {"type": "array", "items": {"type": "string", "minLength": 2}, "default": []},
+    "agents": {"type": "array", "items": {"$ref": "#/$defs/agent"}, "default": []},
+    "subjects": {"type": "array", "items": {"$ref": "#/$defs/subject"}, "default": []},
+    "classifications": {"type": "array", "items": {"$ref": "#/$defs/classification"}, "default": []},
+    "provenance": {"type": "array", "items": {"$ref": "#/$defs/provenance"}, "default": []},
+    "item_ids": {"type": "array", "items": {"type": "string"}, "default": []},
+    "validation": {"$ref": "#/$defs/validation"},
+    "extensions": {"type": "object", "description": "Namespaced institution or application extensions."},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": {
+      "type": "object",
+      "required": ["scheme", "value"],
+      "properties": {
+        "scheme": {"enum": ["isbn_10", "isbn_13", "issn", "doi", "lccn", "oclc", "uri", "local", "other"]},
+        "value": {"type": "string", "minLength": 1},
+        "qualifier": {"type": ["string", "null"]},
+        "source": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "title": {
+      "type": "object",
+      "required": ["main_title"],
+      "properties": {
+        "main_title": {"type": "string", "minLength": 1},
+        "subtitle": {"type": ["string", "null"]},
+        "parallel_title": {"type": ["string", "null"]},
+        "variant_titles": {"type": "array", "items": {"type": "string"}, "default": []}
+      },
+      "additionalProperties": false
+    },
+    "responsibility": {
+      "type": "object",
+      "required": ["statement"],
+      "properties": {
+        "statement": {"type": "string", "minLength": 1},
+        "agent_id": {"type": ["string", "null"]},
+        "role": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "publication": {
+      "type": "object",
+      "properties": {
+        "place": {"type": ["string", "null"]},
+        "publisher": {"type": ["string", "null"]},
+        "date": {"type": ["string", "null"]},
+        "role": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "physical_description": {
+      "type": "object",
+      "properties": {
+        "extent": {"type": ["string", "null"]},
+        "illustrations": {"type": ["string", "null"]},
+        "dimensions": {"type": ["string", "null"]},
+        "accompanying_material": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "series": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "numbering": {"type": ["string", "null"]},
+        "issn": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "agent": {
+      "type": "object",
+      "required": ["agent_id", "name"],
+      "properties": {
+        "agent_id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "agent_type": {"enum": ["person", "organisation", "family", "unknown"]},
+        "authority_id": {"type": ["string", "null"]},
+        "roles": {"type": "array", "items": {"type": "string"}, "default": []}
+      },
+      "additionalProperties": false
+    },
+    "subject": {
+      "type": "object",
+      "required": ["label"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "scheme": {"type": ["string", "null"]},
+        "authority_id": {"type": ["string", "null"]},
+        "uri": {"type": ["string", "null"]},
+        "status": {"enum": ["suggested", "verified", "rejected"]}
+      },
+      "additionalProperties": false
+    },
+    "classification": {
+      "type": "object",
+      "required": ["scheme", "notation"],
+      "properties": {
+        "scheme": {"type": "string", "minLength": 1},
+        "edition": {"type": ["string", "null"]},
+        "notation": {"type": "string", "minLength": 1},
+        "caption": {"type": ["string", "null"]},
+        "cutter": {"type": ["string", "null"]},
+        "status": {"enum": ["suggested", "verified", "rejected"]}
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source", "source_type", "method", "verification"],
+      "properties": {
+        "source": {"type": "string", "minLength": 1},
+        "source_type": {"enum": ["publisher", "library_catalogue", "bibliographic_database", "authority_file", "user_input", "ai_generated", "other"]},
+        "source_record_id": {"type": ["string", "null"]},
+        "retrieved_at": {"type": ["string", "null"], "format": "date-time"},
+        "method": {"type": "string", "minLength": 1},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "verification": {"enum": ["unverified", "automated_check", "librarian_verified", "rejected"]},
+        "verified_by": {"type": ["string", "null"]},
+        "verified_at": {"type": ["string", "null"], "format": "date-time"},
+        "field_paths": {"type": "array", "items": {"type": "string"}, "default": []},
+        "notes": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "is_valid": {"type": "boolean"},
+        "checked_at": {"type": ["string", "null"], "format": "date-time"},
+        "profile_id": {"type": ["string", "null"]},
+        "issues": {"type": "array", "items": {"type": "object"}, "default": []}
+      },
+      "additionalProperties": false
+    }
+  }
+}
