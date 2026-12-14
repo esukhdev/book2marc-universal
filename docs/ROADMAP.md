@@ -5,17 +5,20 @@ The roadmap is sequential at the dependency level. Dates will be assigned after 
 ## Phase 0: Project foundation
 
 - [x] Create public repository.
-- [x] Add initial architecture and project documentation.
-- [ ] Review repository metadata and licence choice.
-- [ ] Establish contribution and release policies.
+- [x] Add architecture and project documentation.
+- [x] Add contribution guidance and Python package configuration.
 
-## Phase 1: Source-neutral core
+## Phase 1: Source-neutral core, v0.1.0
 
-- [ ] Define bibliographic JSON model.
-- [ ] Define provenance and verification model.
-- [ ] Define library profile schema.
-- [ ] Add JSON Schema validation.
-- [ ] Add model and schema tests.
+- [x] Define manifestation-level bibliographic JSON model.
+- [x] Define separate copy-level Item schema.
+- [x] Define library profile schema.
+- [x] Define provenance and verification fields.
+- [x] Add JSON Schema validation.
+- [x] Add ISBN-10 and ISBN-13 checksum checks.
+- [x] Add safe document factories.
+- [x] Add automated tests and CI workflow.
+- [ ] Extend full Work and Expression entity registries in a later schema revision.
 
 ## Phase 2: MARC21 engine
 
@@ -43,7 +46,7 @@ The roadmap is sequential at the dependency level. Dates will be assigned after 
 
 ## Phase 5: API and AI plugin
 
-- [ ] Define versioned core API.
+- [ ] Define versioned core REST API.
 - [ ] Implement authentication and authorisation.
 - [ ] Define MCP tools and input/output schemas.
 - [ ] Implement MCP adapter.
