@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-14
 
+The initial CI attempt exposed a pymarc Leader API mismatch and a stale package-version assertion. Both were corrected in the latest branch commit. A fresh CI run is required to verify the corrections.
+
 This document distinguishes implemented and tested release functions from planned work.
 
 | Component | Status | Notes |
