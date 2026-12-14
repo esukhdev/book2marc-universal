@@ -85,24 +85,34 @@ def validate_document(document: dict[str, Any], schema_name: str) -> ValidationR
         for error in sorted(validator.iter_errors(document), key=lambda err: list(map(str, err.absolute_path)))
     ]
 
-    if schema_name == "bibliographic_record":
-        for index, identifier in enumerate(document.get("identifiers", [])):
-            scheme = identifier.get("scheme")
-            value = identifier.get("value", "")
-            if scheme == "isbn_10" and not _isbn10_is_valid(value):
-                issues.append(ValidationIssue("invalid_isbn10_checksum", "ISBN-10 checksum is invalid.", f"/identifiers/{index}/value"))
-            elif scheme == "isbn_13" and not _isbn13_is_valid(value):
-                issues.append(ValidationIssue("invalid_isbn13_checksum", "ISBN-13 checksum is invalid.", f"/identifiers/{index}/value"))
+    if schema_name == "bibliographic_record" and isinstance(document, dict):
+        identifiers = document.get("identifiers", [])
+        if isinstance(identifiers, list):
+            for index, identifier in enumerate(identifiers):
+                if not isinstance(identifier, dict):
+                    continue
+                scheme = identifier.get("scheme")
+                value = identifier.get("value", "")
+                if not isinstance(value, str):
+                    continue
+                if scheme == "isbn_10" and not _isbn10_is_valid(value):
+                    issues.append(ValidationIssue("invalid_isbn10_checksum", "ISBN-10 checksum is invalid.", f"/identifiers/{index}/value"))
+                elif scheme == "isbn_13" and not _isbn13_is_valid(value):
+                    issues.append(ValidationIssue("invalid_isbn13_checksum", "ISBN-13 checksum is invalid.", f"/identifiers/{index}/value"))
 
         # Confidence and verification are intentionally separate concepts.
-        for index, source in enumerate(document.get("provenance", [])):
-            if source.get("source_type") == "ai_generated" and source.get("verification") != "librarian_verified":
-                if document.get("record_status") == "approved":
-                    issues.append(ValidationIssue(
-                        "ai_metadata_requires_review",
-                        "AI-generated metadata must be librarian-verified before the record is approved.",
-                        f"/provenance/{index}/verification",
-                    ))
+        provenance = document.get("provenance", [])
+        if isinstance(provenance, list):
+            for index, source in enumerate(provenance):
+                if not isinstance(source, dict):
+                    continue
+                if source.get("source_type") == "ai_generated" and source.get("verification") != "librarian_verified":
+                    if document.get("record_status") == "approved":
+                        issues.append(ValidationIssue(
+                            "ai_metadata_requires_review",
+                            "AI-generated metadata must be librarian-verified before the record is approved.",
+                            f"/provenance/{index}/verification",
+                        ))
 
     return ValidationReport(
         is_valid=not any(issue.severity == "error" for issue in issues),
