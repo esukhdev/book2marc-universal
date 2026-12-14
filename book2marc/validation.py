@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -106,8 +106,11 @@ def validate_document(document: dict[str, Any], schema_name: str) -> ValidationR
             for index, source in enumerate(provenance):
                 if not isinstance(source, dict):
                     continue
-                if source.get("source_type") == "ai_generated" and source.get("verification") != "librarian_verified":
-                    if document.get("record_status") == "approved":
+                if (
+                    source.get("source_type") == "ai_generated"
+                    and source.get("verification") != "librarian_verified"
+                    and document.get("record_status") == "approved"
+                ):
                         issues.append(ValidationIssue(
                             "ai_metadata_requires_review",
                             "AI-generated metadata must be librarian-verified before the record is approved.",
@@ -117,7 +120,7 @@ def validate_document(document: dict[str, Any], schema_name: str) -> ValidationR
     return ValidationReport(
         is_valid=not any(issue.severity == "error" for issue in issues),
         schema_name=schema_name,
-        checked_at=datetime.now(timezone.utc).isoformat(),
+        checked_at=datetime.now(UTC).isoformat(),
         issues=tuple(issues),
     )
 
