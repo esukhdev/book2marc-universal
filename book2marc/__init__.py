@@ -12,9 +12,9 @@ from .validation import (
 )
 
 __all__ = [
-    "__version__",
     "ValidationIssue",
     "ValidationReport",
+    "__version__",
     "create_bibliographic_record",
     "create_item",
     "create_library_profile",
