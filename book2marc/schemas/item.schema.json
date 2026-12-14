@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://book2marc.org/schemas/0.1.0/item.schema.json",
+  "title": "Book2MARC Item",
+  "description": "A specific physical or digital copy linked to a bibliographic manifestation.",
+  "type": "object",
+  "required": ["schema_version", "item_id", "manifestation_id", "item_status"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "item_id": {"type": "string", "minLength": 1},
+    "manifestation_id": {"type": "string", "minLength": 1},
+    "barcode": {"type": ["string", "null"]},
+    "call_number": {"type": ["string", "null"]},
+    "branch_code": {"type": ["string", "null"]},
+    "shelving_location": {"type": ["string", "null"]},
+    "item_type": {"type": ["string", "null"]},
+    "copy_number": {"type": ["integer", "null"], "minimum": 1},
+    "item_status": {"enum": ["provisional", "available", "on_loan", "missing", "withdrawn", "restricted", "other"]},
+    "price": {"type": ["number", "null"], "minimum": 0},
+    "currency": {"type": ["string", "null"]},
+    "notes": {"type": ["string", "null"]},
+    "extensions": {"type": "object"}
+  },
+  "additionalProperties": false
+}
