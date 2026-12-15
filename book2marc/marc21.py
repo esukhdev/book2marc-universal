@@ -12,7 +12,7 @@ from typing import Any
 from .validation import ValidationIssue, ValidationReport
 
 try:
-    from pymarc import Field, Record, Subfield, MARCReader
+    from pymarc import Field, MARCReader, Record, Subfield
 except ImportError:  # optional dependency
     Field = Record = Subfield = MARCReader = None  # type: ignore[assignment,misc]
 
