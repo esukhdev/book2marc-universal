@@ -54,7 +54,7 @@ def test_mrk_export_is_readable(canonical_record):
     text = export_mrk(bibliographic_record_to_marc(canonical_record))
     assert text.startswith("=LDR  ")
     assert "=245  00$aLibrary science" in text
-    assert text.endswith("\\n")
+    assert text.endswith("\n")
 
 
 def test_invalid_leader_is_rejected(canonical_record):
