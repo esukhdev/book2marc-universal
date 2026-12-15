@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-14
 
-The initial CI attempt exposed a pymarc Leader API mismatch and a stale package-version assertion. Both were corrected in the latest branch commit. A fresh CI run is required to verify the corrections.
+The initial CI attempts exposed a pymarc Leader API mismatch, a stale package-version assertion, an absent-field test assertion, and two Ruff import-order issues. The code and test corrections are committed. A fresh CI run is required to verify the complete branch.
 
 This document distinguishes implemented and tested release functions from planned work.
 
