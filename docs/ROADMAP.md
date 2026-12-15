@@ -14,19 +14,19 @@ The roadmap is sequential at the dependency level. Dates will be assigned after 
 - [x] Define separate copy-level Item schema.
 - [x] Define library profile schema.
 - [x] Define provenance and verification fields.
-- [x] Add JSON Schema validation.
-- [x] Add ISBN-10 and ISBN-13 checksum checks.
+- [x] Add JSON Schema validation and ISBN checks.
 - [x] Add safe document factories.
 - [x] Add automated tests and CI workflow.
-- [ ] Extend full Work and Expression entity registries in a later schema revision.
 
-## Phase 2: MARC21 engine
+## Phase 2: MARC21 engine, v0.2.0
 
-- [ ] Define MARC mapping specification.
-- [ ] Implement JSON-to-MARC mapper using pymarc.
-- [ ] Implement MARC structural validation.
-- [ ] Add .mrc and .mrk exporters.
-- [ ] Test round-trip and invalid-record cases.
+- [x] Define conservative JSON-to-MARC21 field mapping.
+- [x] Implement mapper using pymarc.
+- [x] Implement basic MARC structural validation.
+- [x] Implement .mrc binary export and reader.
+- [x] Implement .mrk mnemonic export.
+- [x] Add mapping, export, round-trip and boundary tests.
+- [ ] Confirm all GitHub Actions checks pass before release.
 
 ## Phase 3: Cataloguing services
 
@@ -40,7 +40,7 @@ The roadmap is sequential at the dependency level. Dates will be assigned after 
 
 - [ ] Define provider adapter interface.
 - [ ] Evaluate ISBN and bibliographic metadata sources.
-- [ ] Record provider, source identifier, retrieval time, and licence.
+- [ ] Record provider, source identifier, retrieval time and licence.
 - [ ] Add image-input workflow with review.
 - [ ] Test edition reconciliation.
 
@@ -71,4 +71,4 @@ The roadmap is sequential at the dependency level. Dates will be assigned after 
 
 ## Release gate
 
-A release requires passing automated tests, documented limitations, versioned schemas, and a reproducible installation. Production LMS import requires separate integration testing and librarian approval.
+A release requires passing automated tests, documented limitations, versioned schemas and a reproducible installation. Production LMS import requires separate integration testing and librarian approval.
