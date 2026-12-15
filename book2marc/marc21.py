@@ -199,7 +199,7 @@ def export_mrk(record: Any) -> str:
                 value = subfield.value.replace("\\\\", "\\\\\\\\").replace("$", "\\\\$")
                 line += "$" + subfield.code + value
             lines.append(line)
-    return "\\n".join(lines) + "\\n"
+    return "\n".join(lines) + "\n"
 
 
 def read_mrc(data: bytes) -> list[Any]:
