@@ -64,4 +64,4 @@ def test_invalid_leader_is_rejected(canonical_record):
 
 def test_local_item_values_are_not_generated(canonical_record):
     marc = bibliographic_record_to_marc(canonical_record)
-    assert marc["952"] is None
+    assert marc.get_fields("952") == []
